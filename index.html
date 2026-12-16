@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Astrom (Wear OS)</title>
+  <meta name="description" content="Privacy Policy and Terms of Use for Astrom (com.singleletter.astrom), a Wear OS astronomy and Earth vitals watch app.">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :root {
+      --bg-page: #000000;
+      --surface-low: #0f172b;
+      --surface-card: #131d33;
+      --surface-elevated: #18243d;
+      --border-subtle: #1e2c4a;
+      --border-strong: #2c3e66;
+      --celestial-blue: #82aaff;
+      --starlight: #b5c7ff;
+      --solar-peach: #ffca91;
+      --text-primary: #f0f4ff;
+      --text-secondary: #9fb0d4;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      background-image: radial-gradient(
+        ellipse 70% 420px at 50% 0%,
+        rgba(130, 170, 255, 0.14),
+        rgba(0, 0, 0, 0) 72%
+      );
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+
+    a {
+      color: var(--celestial-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--starlight);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--solar-peach);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.88em;
+      color: var(--starlight);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2px 6px;
+      word-break: break-word;
+    }
+
+    /* Header */
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .app-icon {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(76, 100, 255, 0.28);
+      overflow: hidden;
+    }
+
+    .app-icon svg {
+      display: block;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--solar-peach);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background-color: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+    }
+
+    .badge strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .badge code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--celestial-blue);
+    }
+
+    /* Table of Contents */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .toc-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.86rem;
+      color: var(--starlight);
+      text-decoration: none;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--text-primary);
+      border-color: var(--celestial-blue);
+      background-color: #1d2e52;
+    }
+
+    /* Quick Summary Grid */
+    .summary-section {
+      margin-bottom: 22px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-card {
+      padding: 18px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .summary-card h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--celestial-blue);
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Policy Sections */
+    .policy-card {
+      padding: 24px;
+      margin-bottom: 18px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      scroll-margin-top: 18px;
+    }
+
+    .policy-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      font-weight: 650;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .policy-card p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    .policy-card li {
+      margin-bottom: 8px;
+    }
+
+    .policy-card li strong {
+      color: var(--text-primary);
+    }
+
+    .note-box {
+      padding: 14px 16px;
+      margin-top: 14px;
+      background-color: var(--surface-low);
+      border-left: 3px solid var(--solar-peach);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .note-box strong {
+      color: var(--solar-peach);
+    }
+
+    .contact-line {
+      padding: 14px 16px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .contact-line strong {
+      color: var(--text-primary);
+    }
+
+    /* Permissions Table */
+    .table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    thead th {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--starlight);
+      background-color: var(--surface-elevated);
+    }
+
+    tbody td {
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody td:first-child {
+      white-space: nowrap;
+    }
+
+    tbody td:nth-child(2) {
+      white-space: nowrap;
+      color: var(--solar-peach);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .site-footer a {
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 26px 14px 42px;
+      }
+
+      .brand-row {
+        align-items: flex-start;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-card {
+        padding: 18px;
+      }
+
+      tbody td:first-child {
+        white-space: normal;
+      }
+    }
+
+    /* Print */
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .toc,
+      .site-footer a {
+        display: none;
+      }
+
+      .app-icon {
+        box-shadow: none;
+      }
+
+      .summary-card,
+      .policy-card,
+      .badge,
+      .table-wrap,
+      .note-box,
+      .contact-line {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+      }
+
+      h1,
+      h2,
+      .policy-card h2,
+      .summary-card h2,
+      .badge strong,
+      .policy-card li strong,
+      .contact-line strong,
+      .note-box strong,
+      tbody td:nth-child(2) {
+        color: #000000 !important;
+      }
+
+      p,
+      li,
+      td,
+      th,
+      .badge,
+      .site-footer {
+        color: #222222 !important;
+      }
+
+      code {
+        background: #f4f4f4 !important;
+        color: #111111 !important;
+        border-color: #dddddd !important;
+      }
+
+      a {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="page-shell">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="app-icon" aria-hidden="true">
+          <svg viewBox="0 0 108 108" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="astrom-bg" x1="18" y1="18" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#4C64FF" />
+                <stop offset="0.55" stop-color="#3C4FF2" />
+                <stop offset="1" stop-color="#2F3EE0" />
+              </linearGradient>
+            </defs>
+            <rect width="108" height="108" rx="24" fill="url(#astrom-bg)" />
+            <path
+              d="M 54,31 A 23,23 0 1,1 54,77 A 23,23 0 1,1 54,31 Z"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-opacity="0.30"
+              stroke-width="3.2" />
+            <path
+              d="M 54,39.2 C 55.35,39.2 56.05,40.0 56.45,41.6 C 57.85,49.7 58.3,50.15 66.4,51.55 C 68.0,51.95 68.8,52.65 68.8,54.0 C 68.8,55.35 68.0,56.05 66.4,56.45 C 58.3,57.85 57.85,58.3 56.45,66.4 C 56.05,68.0 55.35,68.8 54.0,68.8 C 52.65,68.8 51.95,68.0 51.55,66.4 C 50.15,58.3 49.7,57.85 41.6,56.45 C 40.0,56.05 39.2,55.35 39.2,54.0 C 39.2,52.65 40.0,51.95 41.6,51.55 C 49.7,50.15 50.15,49.7 51.55,41.6 C 51.95,40.0 52.65,39.2 54.0,39.2 Z"
+              fill="#FFFFFF" />
+            <path
+              d="M 70.26,32.54 A 5.2,5.2 0 1,1 70.26,42.94 A 5.2,5.2 0 1,1 70.26,32.54 Z"
+              fill="#FFD15C" />
+            <g transform="translate(37.74 70.26) rotate(-20)">
+              <path
+                d="M -8.6,0 A 8.6,2.7 0 0,1 8.6,0"
+                fill="none"
+                stroke="#FFD15C"
+                stroke-linecap="round"
+                stroke-width="1.9" />
+              <path
+                d="M 0,-5.2 A 5.2,5.2 0 1,1 0,5.2 A 5.2,5.2 0 1,1 0,-5.2 Z"
+                fill="#FFFFFF" />
+              <path
+                d="M -8.6,0 A 8.6,2.7 0 0,0 8.6,0"
+                fill="none"
+                stroke="#FFD15C"
+                stroke-linecap="round"
+                stroke-width="1.9" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">Google Play Store Legal Notice</p>
+          <h1>Privacy Policy &mdash; Astrom (Wear OS)</h1>
+        </div>
+      </div>
+
+      <div class="meta-badges" aria-label="Application metadata">
+        <span class="badge">Package: <code>com.singleletter.astrom</code></span>
+        <span class="badge">App Version: <strong>1.0.0</strong></span>
+        <span class="badge">Effective Date: <strong>December 17, 2026</strong></span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Policy sections">
+      <span class="toc-label">Jump to</span>
+      <ul class="toc-list">
+        <li><a href="#overview">No Data Collection</a></li>
+        <li><a href="#permissions">Permissions &amp; Sensors</a></li>
+        <li><a href="#third-party">NASA Public Data</a></li>
+        <li><a href="#retention">Storage &amp; Deletion</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes">Updates</a></li>
+        <li><a href="#terms">Terms &amp; Attribution</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="summary" class="summary-section" aria-label="Quick privacy summary">
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h2>No Data Collected</h2>
+            <p>No accounts, analytics, ads, crash telemetry, or developer servers. Nothing is sold or shared.</p>
+          </article>
+          <article class="summary-card">
+            <h2>On-Device Location &amp; Sensors</h2>
+            <p>GPS coordinates and wrist orientation sensors are processed locally on your watch and never uploaded.</p>
+          </article>
+          <article class="summary-card">
+            <h2>Local-Only Alerts &amp; Cache</h2>
+            <p>Event reminders use Android <code>AlarmManager</code> on-device with no push servers. Cached layers stay in private storage.</p>
+          </article>
+          <article class="summary-card">
+            <h2>Anonymous NASA Public APIs</h2>
+            <p>Earth Vitals and Near-Earth Asteroid updates make direct, read-only HTTPS requests to public NASA services.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="overview" class="policy-card">
+        <h2>1. No Personal Data Collection</h2>
+        <p>
+          Astrom (<code>com.singleletter.astrom</code>) is a standalone Wear OS astronomy, sky radar, solar system,
+          and Earth vitals application. Astrom does not collect, store, sell, or share any personal data, analytics,
+          telemetry, crash logs, advertising identifiers, or usage tracking.
+        </p>
+        <p>
+          No user account, registration, or login is required to use Astrom, and the developer does not operate any
+          backend server or database that receives user data.
+        </p>
+      </section>
+
+      <section id="permissions" class="policy-card">
+        <h2>2. Permissions &amp; On-Device Processing</h2>
+        <p>
+          Every permission and hardware sensor requested by Astrom serves a local, user-visible feature on your watch:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Permission / Sensor</th>
+                <th scope="col">Requirement</th>
+                <th scope="col">How It Is Used (On-Device)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>ACCESS_FINE_LOCATION</code><br>
+                  <code>ACCESS_COARSE_LOCATION</code>
+                </td>
+                <td>Optional</td>
+                <td>
+                  Used strictly on-device via Android <code>LocationManager</code> to compute your local horizon,
+                  sky coordinates, and astronomical event visibility. Your coordinates never leave the device. If
+                  location permission is denied or unavailable, Astrom uses a timezone-aligned longitude fallback.
+                </td>
+              </tr>
+              <tr>
+                <td>Motion &amp; Orientation Sensors</td>
+                <td>Hardware sensor</td>
+                <td>
+                  Processed strictly on-device in real time to drive the wrist-aimed sky radar. Sensor readings are
+                  never recorded, stored, or transmitted.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>POST_NOTIFICATIONS</code><br>
+                  <code>RECEIVE_BOOT_COMPLETED</code>
+                </td>
+                <td>Optional</td>
+                <td>
+                  Used solely to schedule and display local astronomical event reminders on-device via Android
+                  <code>AlarmManager</code>, and to reschedule pending local alarms after your watch reboots or the app
+                  updates. No push notification servers or tokens are used.
+                </td>
+              </tr>
+              <tr>
+                <td><code>INTERNET</code></td>
+                <td>Standard network</td>
+                <td>
+                  Used solely for direct, anonymous, read-only HTTPS requests to public NASA datasets when viewing live
+                  Earth Vitals layers or syncing Near-Earth Asteroid close-approach data.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="third-party" class="policy-card">
+        <h2>3. Third-Party Public Data Services (NASA)</h2>
+        <p>
+          Astrom includes offline astronomical catalogs and bundled Earth imagery, and optionally fetches live scientific
+          updates via direct, anonymous, read-only HTTPS <code>GET</code> requests from your watch to public NASA services:
+        </p>
+        <ul>
+          <li>
+            <strong>NASA GIBS / Earthdata</strong>
+            (<code>https://gibs.earthdata.nasa.gov</code>) &mdash; satellite imagery and climate visualization layers
+            (including VIIRS, AIRS, IMERG, JPL MEaSUREs, GHRSST, and MERRA-2).
+          </li>
+          <li>
+            <strong>NASA JPL SSD/CNEOS</strong>
+            (<code>https://ssd-api.jpl.nasa.gov</code>) &mdash; public Close-Approach Data (CAD) and Small-Body Database
+            (SBDB) orbital elements for Near-Earth Asteroids.
+          </li>
+        </ul>
+        <p>
+          Astrom sends no personal data, account details, device identifiers, or GPS coordinates in these requests. As
+          with any standard internet connection, NASA servers receive standard network metadata (such as your IP address
+          and HTTP request headers) when fulfilling the request, governed directly by
+          <a href="https://www.nasa.gov/privacy/" target="_blank" rel="noopener noreferrer">NASA&rsquo;s Privacy Policy</a>.
+        </p>
+        <p class="note-box">
+          <strong>Non-Affiliation:</strong> Astrom is an independent application and is not affiliated with, endorsed by,
+          or sponsored by NASA or JPL. NASA imagery and scientific datasets are used under NASA&rsquo;s Media Usage
+          Guidelines and open data policies.
+        </p>
+      </section>
+
+      <section id="retention" class="policy-card">
+        <h2>4. Local Storage, Backup &amp; Data Deletion</h2>
+        <p>
+          App preferences, scheduled local event reminders, cached Near-Earth Asteroid elements
+          (<code>neo_cache.json</code>), and cached Earth Vitals textures (<code>earth_vitals/</code>) are stored
+          strictly in Astrom&rsquo;s private on-device app storage. Android&rsquo;s standard app backup feature
+          (<code>allowBackup</code>) may back up your local preferences to your personal Google account if device backup
+          is enabled in your system settings.
+        </p>
+        <p>
+          Because Astrom stores no data on developer servers, you have complete control over your data at all times. You
+          can remove all locally stored app data and cached files by clearing Astrom&rsquo;s app storage in Wear OS
+          settings or by uninstalling the application.
+        </p>
+      </section>
+
+      <section id="children" class="policy-card">
+        <h2>5. Children&rsquo;s Privacy</h2>
+        <p>
+          Because Astrom collects no personal information whatsoever, it does not knowingly collect personal data from
+          children under 13 (or the applicable age of digital consent in your jurisdiction) or from any user.
+        </p>
+      </section>
+
+      <section id="changes" class="policy-card">
+        <h2>6. Updates to This Policy</h2>
+        <p>
+          If Astrom&rsquo;s data practices change in a future release, this Privacy Policy will be updated with a new
+          effective date, and updated legal copy will be included in the corresponding version of the app.
+        </p>
+      </section>
+
+      <section id="terms" class="policy-card">
+        <h2>7. Terms of Use &amp; Attribution</h2>
+        <p>
+          By installing or using Astrom (Version 1.0.0), you agree to the following summary terms:
+        </p>
+        <ul>
+          <li>
+            <strong>Informational Use Only:</strong> Astrom is intended for stargazing, astronomy exploration, and
+            educational visualization. Sky positions, orbits, and event times are computed approximations and must not be
+            used for navigation, aviation, marine, or safety-critical purposes.
+          </li>
+          <li>
+            <strong>NASA Open Data Attribution:</strong> Earth Vitals layers and Near-Earth Asteroid orbital data rely
+            on public NASA GIBS / Earthdata (including Blue Marble, VIIRS, AIRS, IMERG, JPL MEaSUREs, GHRSST, and
+            MERRA-2) and NASA/JPL SSD/CNEOS services. Live updates depend on NASA&rsquo;s public endpoints and active
+            internet connectivity.
+          </li>
+          <li>
+            <strong>Disclaimer &amp; Liability:</strong> Astrom is provided &ldquo;AS IS&rdquo; without warranties of any
+            kind. The developer is not liable for calculation variances, third-party NASA API downtime, missed local
+            alerts, or any damages arising from app use.
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact" class="policy-card">
+        <h2>8. Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy or Astrom (<code>com.singleletter.astrom</code>), please
+          contact the developer:
+        </p>
+        <p class="contact-line">
+          <strong>Developer / App:</strong> SingleLetter / Astrom<br>
+          <strong>Email:</strong> <a href="mailto:asarre6124@gmail.com">asarre6124@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Astrom for Wear OS &middot; <code>com.singleletter.astrom</code> &middot; v1.0.0</span>
+      <a href="#top">Back to top &uarr;</a>
+    </footer>
+  </div>
+</body>
+</html>
