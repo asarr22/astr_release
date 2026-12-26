@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Astrom (Wear OS)</title>
-  <meta name="description" content="Privacy Policy and Terms of Use for Astrom (com.singleletter.astrom), a Wear OS astronomy and Earth vitals watch app.">
+  <title>Privacy Policy — Astrom (Wear OS and Phone)</title>
+  <meta name="description" content="Privacy Policy and Terms of Use for Astrom (com.singleletter.astrom), a Wear OS astronomy and Earth vitals watch app with a phone companion.">
   <meta name="theme-color" content="#000000">
   <style>
     :root {
@@ -254,6 +254,13 @@
       font-weight: 650;
       color: var(--text-primary);
       letter-spacing: -0.01em;
+    }
+
+    .policy-card h3 {
+      margin: 20px 0 8px;
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--text-primary);
     }
 
     .policy-card p {
@@ -508,7 +515,7 @@
         </div>
         <div class="brand-text">
           <p class="eyebrow">Google Play Store Legal Notice</p>
-          <h1>Privacy Policy &mdash; Astrom (Wear OS)</h1>
+          <h1>Privacy Policy &mdash; Astrom (Wear OS and Phone)</h1>
         </div>
       </div>
 
@@ -524,6 +531,7 @@
       <ul class="toc-list">
         <li><a href="#overview">No Data Collection</a></li>
         <li><a href="#permissions">Permissions &amp; Sensors</a></li>
+        <li><a href="#watch-connection">Watch Connection</a></li>
         <li><a href="#third-party">NASA Public Data</a></li>
         <li><a href="#retention">Storage &amp; Deletion</a></li>
         <li><a href="#children">Children</a></li>
@@ -542,11 +550,11 @@
           </article>
           <article class="summary-card">
             <h2>Location &amp; Sensors</h2>
-            <p>Used on your watch and never sent to the developer. Opening your location details in Earth Vitals passes your coordinates to Android&rsquo;s geocoding service to look up the place name.</p>
+            <p>Used on your watch or phone and never sent to the developer. Opening your location details in Earth Vitals on your watch passes your coordinates to Android&rsquo;s geocoding service to look up the place name.</p>
           </article>
           <article class="summary-card">
             <h2>Alerts &amp; Local Storage</h2>
-            <p>Event reminders use Android <code>AlarmManager</code> on-device with no push servers. Cached layers are kept in private storage on your watch, which Android backup may copy to your Google account.</p>
+            <p>Event reminders on your watch use Android <code>AlarmManager</code> with no push servers. Cached files are kept in private storage on your watch or phone, which Android backup may copy to your Google account.</p>
           </article>
           <article class="summary-card">
             <h2>Anonymous NASA Public APIs</h2>
@@ -558,8 +566,9 @@
       <section id="overview" class="policy-card">
         <h2>1. No Personal Data Collection</h2>
         <p>
-          Astrom (<code>com.singleletter.astrom</code>) is a standalone Wear OS astronomy, sky radar, solar system,
-          and Earth vitals application. Astrom does not collect, store, or sell any personal data, analytics,
+          Astrom (<code>com.singleletter.astrom</code>) is a Wear OS astronomy, sky radar, solar system, and Earth
+          vitals application with an optional phone companion app that helps you install Astrom on your watch and lists upcoming
+          sky events. This policy covers both apps. Astrom does not collect, store, or sell any personal data, analytics,
           telemetry, crash logs, advertising identifiers, or usage tracking. No personal data is shared either, with one
           exception: the optional place name lookup described under
           <a href="#permissions">Permissions &amp; Sensors</a>.
@@ -573,7 +582,7 @@
       <section id="permissions" class="policy-card">
         <h2>2. Permissions &amp; Sensors</h2>
         <p>
-          Every permission and hardware sensor requested by Astrom serves a local, user-visible feature on your watch:
+          Every permission and hardware sensor requested by Astrom serves a local, user-visible feature on your watch or phone:
         </p>
 
         <div class="table-wrap">
@@ -599,10 +608,13 @@
                   that screen is open. That service may process them online under its provider&rsquo;s own privacy
                   policy. Astrom&rsquo;s developer never receives your location. If you deny permission, an estimate
                   based on your time zone is used and no place name is looked up.
+                  <br><br>
+                  On your phone, optional location is used only on the phone to work out which events are visible from
+                  where you are. The phone app does not look up place names.
                 </td>
               </tr>
               <tr>
-                <td>Motion &amp; Orientation Sensors</td>
+                <td>Motion &amp; Orientation Sensors<br>(watch only)</td>
                 <td>Hardware sensor</td>
                 <td>
                   Processed strictly on-device in real time to drive the wrist-aimed sky radar. Sensor readings are
@@ -612,7 +624,8 @@
               <tr>
                 <td>
                   <code>POST_NOTIFICATIONS</code><br>
-                  <code>RECEIVE_BOOT_COMPLETED</code>
+                  <code>RECEIVE_BOOT_COMPLETED</code><br>
+                  (watch only)
                 </td>
                 <td>Optional</td>
                 <td>
@@ -632,24 +645,34 @@
             </tbody>
           </table>
         </div>
+
+        <h3 id="watch-connection">Watch Connection</h3>
+        <p>
+          The phone app uses Google Play services on your phone to check whether a paired watch is connected and has
+          Astrom installed. Tapping Install opens Google Play on your watch. The two apps do not send each other your
+          location, settings, or reminders.
+        </p>
       </section>
 
       <section id="third-party" class="policy-card">
         <h2>3. Third-Party Public Data Services (NASA)</h2>
         <p>
-          Astrom includes offline astronomical catalogs and bundled Earth imagery, and optionally fetches live scientific
-          updates via direct, anonymous, read-only HTTPS <code>GET</code> requests from your watch to public NASA services:
+          Astrom includes offline astronomical catalogs and bundled Earth imagery, and fetches live scientific updates
+          via direct, anonymous, read-only HTTPS <code>GET</code> requests from your watch or phone to public NASA services:
         </p>
         <ul>
           <li>
             <strong>NASA GIBS / Earthdata</strong>
             (<code>https://gibs.earthdata.nasa.gov</code>) &mdash; satellite imagery and climate visualization layers
-            (including VIIRS, AIRS, IMERG, JPL MEaSUREs, GHRSST, and MERRA-2).
+            (including VIIRS, AIRS, IMERG, JPL MEaSUREs, GHRSST, and MERRA-2). The watch app contacts it when you view Earth
+            Vitals.
           </li>
           <li>
             <strong>NASA JPL SSD/CNEOS</strong>
             (<code>https://ssd-api.jpl.nasa.gov</code>) &mdash; public Close-Approach Data (CAD) and Small-Body Database
-            (SBDB) orbital elements for Near-Earth Asteroids.
+            (SBDB) orbital elements for Near-Earth Asteroids. The watch app contacts it when you sync asteroids. The phone app
+            contacts it when you open the app, if its saved data is missing or more than 12 hours old, and when you
+            refresh Events.
           </li>
         </ul>
         <p>
@@ -668,15 +691,15 @@
       <section id="retention" class="policy-card">
         <h2>4. Local Storage, Backup &amp; Data Deletion</h2>
         <p>
-          App preferences, scheduled local event reminders, cached Near-Earth Asteroid elements
+          On your watch, app preferences, scheduled local event reminders, cached Near-Earth Asteroid elements
           (<code>neo_cache.json</code>), and cached Earth Vitals textures (<code>earth_vitals/</code>) are kept
-          in Astrom&rsquo;s private storage on your watch. If Android backup is turned on, it may copy them to your Google
+          in Astrom&rsquo;s private storage. On your phone, only the cached asteroid elements are kept there. If Android backup is turned on, it may copy them to your Google
           account.
         </p>
         <p>
           Because Astrom stores no data on developer servers, you have complete control over your data at all times. You
           can remove all locally stored app data and cached files by clearing Astrom&rsquo;s app storage in Wear OS
-          settings or by uninstalling the application.
+          settings on your watch and in Android settings on your phone, or by uninstalling the apps.
         </p>
       </section>
 
@@ -735,7 +758,7 @@
     </main>
 
     <footer class="site-footer">
-      <span>Astrom for Wear OS &middot; <code>com.singleletter.astrom</code> &middot; v1.0.0</span>
+      <span>Astrom for Wear OS and Phone &middot; <code>com.singleletter.astrom</code> &middot; v1.0.0</span>
       <a href="#top">Back to top &uarr;</a>
     </footer>
   </div>
